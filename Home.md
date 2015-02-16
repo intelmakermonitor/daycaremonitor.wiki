@@ -52,4 +52,4 @@ Press [q] to stop, [?] for help
 **6. open a web browser 192.168.1.12:8080 and see the live video.**
 
 If the edison ip address is different from 192.168.1.12 in web/client/index.html
-var wsUrl = 'ws://192.168.1.12:8084/'
+`var wsUrl = 'ws://192.168.1.12:8084/'`
