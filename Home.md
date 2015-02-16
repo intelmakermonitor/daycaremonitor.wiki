@@ -6,15 +6,18 @@ Web streaming demo setup, modified from https://github.com/drejkim/edi-cam
 2. save the ffmpeg to /media/sdcard to save some space for eMMC
 3. untar the edi-cam.tgz under /home/root
 4. start the server.js on background
+
 root@daycare:~/edi-cam/web/server# node server.js &
 root@daycare:~/edi-cam/web/server# WebSocket server listening on port 8084
 HTTP server listening on port 8080
 Listening for video stream on port 8082
+
 5. start the UVC ffmpeg streaming
 root@daycare:~/edi-cam/web/server# cd ..
 root@daycare:~/edi-cam/web# cd ..
 root@daycare:~/edi-cam# cd bin
 root@daycare:~/edi-cam/bin# ./do_ffmpeg.sh
+
 ffmpeg version 2.5.3-   http://johnvansickle.com/ffmpeg/    Copyright (c) 2000-2015 the FFmpeg developers
   built on Jan 10 2015 08:54:22 with gcc 4.9.2 (Debian 4.9.2-10)
   configuration: --enable-gpl --enable-version3 --disable-shared --disable-debug --enable-runtime-cpudetect --enable-libmp3lame --enable-libx264 --enable-libx265 --enable-libwebp --enable-libspeex --enable-libvorbis --enable-libvpx --enable-libfreetype --enable-fontconfig --enable-libxvid --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libtheora --enable-libvo-aacenc --enable-libvo-amrwbenc --enable-gray --enable-libopenjpeg --enable-libopus --disable-ffserver --enable-libass --enable-gnutls --cc=gcc
@@ -40,5 +43,6 @@ Output #0, mpeg1video, to 'http://127.0.0.1:8082':
 Stream mapping:
   Stream #0:0 -> #0:0 (rawvideo (native) -> mpeg1video (native))
 Press [q] to stop, [?] for help
-6. open a web browser 192.168.1.12:8080 and see the live video. If the edison ip address is different from 192.168.1.12 in web/client/index.html
+6. open a web browser 192.168.1.12:8080 and see the live video. 
+If the edison ip address is different from 192.168.1.12 in web/client/index.html
 var wsUrl = 'ws://192.168.1.12:8084/'
