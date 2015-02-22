@@ -53,3 +53,12 @@ Press [q] to stop, [?] for help
 
 If the edison ip address is different from 192.168.1.12 in web/client/index.html
 `var wsUrl = 'ws://192.168.1.12:8084/'`
+
+**Proximity sensor code**
+under /tools/distance_sensor.js
+
+npm intall mraa
+npm install sleep
+node distance_sensor.js
+
+This will print out the distance (inches) of the object in front of the sensor, vcc -> 5V, trig -> GPIO7, echo -> GPIO6 of the edison adurino board.
