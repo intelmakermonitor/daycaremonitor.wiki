@@ -63,4 +63,55 @@ npm install sleep
 
 node distance_sensor.js
 
-This will print out the distance (inches) of the object in front of the sensor, vcc -> 5V, trig -> GPIO7, echo -> GPIO6 of the edison adurino board.
+This will print out the distance (inches) of the object in front of the sensor, vcc -> 5V, trig -> GPIO7, echo -> GPIO6 of the edison adurino board.  
+
+# Database demo using mongodb with node
+## Install mongodb
+Note that opkg can’t install it. So need to do the following on your Edison board:
+Download mongo linux package using either of the following two commands (only 32-bit works on Edison):
+
+      wget http://fastdl.mongodb.org/linux/mongodb-linux-i686-2.6.8.tgz 
+      curl -O https://fastdl.mongodb.org/linux/mongodb-linux-i686-2.6.8.tgz
+
+Then you can untar the tgz file and add path to /etc/profile file. For example, I install the mongodb under ~/bin/mongodb-linux-i686-2.6.8, like this:
+
+    ls ~/bin/mongodb-linux-i686-2.6.8/ 
+    GNU-AGPL-3.0         README               THIRD-PARTY-NOTICES  bin
+
+I added the path in /etc/profile like:
+
+    export PATH=/home/root/bin/mongodb-linux-i686-2.6.8/bin:$PATH
+
+You can simple restart your Edison board in order for the new env to take effect.
+ 
+## Clone the tutorial repo
+Note: make sure you have at least ~200MB of disk space left in your home before continue!
+
+    mkdir ~/node-ex
+    cd ~/node-ex
+    git clone  https://github.com/cwbuecheler/node-tutorial-2-restful-app.git
+    cd node-tutorial-2-restful-app
+    npm install
+    mkdir data
+
+To start the daemon and run in background, do:
+
+    mongod --dbpath /home/root/node-ex/node-tutorial-2-restful-app/data &
+
+Note that the above created data directory can be used as the db directory and rely on the web server to create the database inside there.
+
+## To start the demo
+
+	cd ~/node-ex/node-tutorial-2-restful-app
+	node ./bin/www &
+
+To see the database via web interface, just find your edision’s ip (my edision ip is 192.168.123.96) and from the browser visit:
+
+    http://192.168.123.96:3000/
+
+
+For more info, see:
+
+    https://github.com/cwbuecheler/node-tutorial-2-restful-app
+    http://cwbuecheler.com/web/tutorials/2013/node-express-mongo/
+    http://cwbuecheler.com/web/tutorials/2014/restful-web-app-node-express-mongodb/
